@@ -1,0 +1,14 @@
+{
+  "root": true,
+  "project": "dlyksox1",
+  "dataset": "production",
+  "plugins": [
+    "@sanity/structure",
+    "@sanity/vision"
+  ],
+  "env": {},
+  "api": {
+    "projectId": "dlyksox1",
+    "dataset": "production"
+  }
+}

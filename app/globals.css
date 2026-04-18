@@ -1,0 +1,384 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  /* New Design System Colors - Dark Premium Theme */
+  /* Primary brand color (Berry renamed to accent) */
+  --color-accent-50: oklch(0.98 0.02 350);
+  --color-accent-100: oklch(0.95 0.04 350);
+  --color-accent-200: oklch(0.90 0.08 350);
+  --color-accent-300: oklch(0.80 0.12 350);
+  --color-accent-400: oklch(0.70 0.15 350);
+  --color-accent-500: oklch(0.60 0.17 350);
+  --color-accent-600: oklch(0.55 0.20 350);
+  --color-accent-700: oklch(0.45 0.18 350);
+  --color-accent-800: oklch(0.35 0.15 350);
+  --color-accent-900: oklch(0.25 0.12 350);
+  --color-accent-950: oklch(0.15 0.08 350);
+
+  /* Secondary (text, subtle elements) - OKLCH neutral with blue tint */
+  --color-secondary-50: oklch(0.98 0.005 250);
+  --color-secondary-100: oklch(0.96 0.008 250);
+  --color-secondary-200: oklch(0.90 0.01 250);
+  --color-secondary-300: oklch(0.80 0.015 250);
+  --color-secondary-400: oklch(0.70 0.02 250);
+  --color-secondary-500: oklch(0.60 0.03 250);
+  --color-secondary-600: oklch(0.50 0.04 250);
+  --color-secondary-700: oklch(0.40 0.04 250);
+  --color-secondary-800: oklch(0.30 0.03 250);
+  --color-secondary-900: oklch(0.20 0.02 250);
+  --color-secondary-950: oklch(0.10 0.01 250);
+
+  /* Background */
+  --color-background: oklch(0.10 0.01 250);
+  --color-background-elevated: oklch(0.15 0.01 250);
+  --color-background-muted: oklch(0.08 0.01 250);
+
+  /* Foreground / Text primary */
+  --color-foreground: oklch(0.98 0.005 250);
+  --color-foreground-muted: oklch(0.70 0.02 250);
+  --color-foreground-subtle: oklch(0.50 0.04 250);
+
+  /* Border */
+  --color-border: oklch(0.30 0.03 250);
+  --color-border-muted: oklch(0.20 0.02 250);
+  --color-border-focus: oklch(0.60 0.20 350);
+
+  /* Input/Form */
+  --color-input-bg: oklch(0.15 0.01 250);
+  --color-input-border: oklch(0.25 0.02 250);
+  --color-input-focus-ring: oklch(0.60 0.20 350);
+
+  /* Fonts */
+  --font-sans: var(--font-satoshi), system-ui, sans-serif;
+  --font-heading: var(--font-clash), Georgia, serif;
+
+  /* Shadows */
+  --shadow-soft: 0 4px 20px -2px rgba(0, 0, 0, 0.08);
+  --shadow-lifted: 0 20px 40px -8px rgba(0, 0, 0, 0.12);
+  --shadow-accent: 0 8px 24px -4px rgba(219, 39, 119, 0.3);
+
+  /* Border radius */
+  --radius-4xl: 2rem;
+
+  /* Container */
+  --container-3xl: 1400px;
+}
+
+/* Base - Global styles with new design system */
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+}
+
+/* Selection colors matching brand */
+::selection {
+  background-color: oklch(0.60 0.17 350); /* accent-500 */
+  color: var(--color-foreground);
+}
+
+/* Focus visible - accent outline */
+:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
+/* Skip to content */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 1rem;
+  z-index: 9999;
+  padding: 0.5rem 1rem;
+  background: var(--color-accent-600);
+  color: var(--color-foreground);
+  font-weight: 600;
+  border-radius: 0.5rem;
+  transition: top 0.1s;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* ========================================
+   PAGE LOAD & ENTRANCE ANIMATIONS
+   ======================================== */
+
+/* Initial loading screen */
+#page-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-background);
+  transition: opacity 0.8s ease-out, visibility 0.8s ease-out;
+}
+
+#page-loader.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Loading spinner */
+.loader {
+  width: 48px;
+  height: 48px;
+  border: 3px solid var(--color-border-muted);
+  border-top-color: var(--color-accent-600);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Fade in up */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Staggered entrance for child elements */
+.animate-in {
+  animation: fadeInUp 0.8s ease-out forwards;
+  opacity: 0;
+}
+
+.animate-in-delay-1 { animation-delay: 0.1s; }
+.animate-in-delay-2 { animation-delay: 0.2s; }
+.animate-in-delay-3 { animation-delay: 0.3s; }
+.animate-in-delay-4 { animation-delay: 0.4s; }
+.animate-in-delay-5 { animation-delay: 0.5s; }
+.animate-in-delay-6 { animation-delay: 0.6s; }
+.animate-in-delay-7 { animation-delay: 0.7s; }
+.animate-in-delay-8 { animation-delay: 0.8s; }
+
+/* Smooth scroll trigger animations */
+[data-animate-on-scroll] {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+[data-animate-on-scroll].in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Image reveal animation */
+@keyframes imageReveal {
+  from {
+    opacity: 0;
+    transform: scale(1.05);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.image-reveal {
+  animation: imageReveal 1.2s ease-out forwards;
+}
+
+/* Skeleton loading shimmer */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-input-bg) 25%,
+    var(--color-background-muted) 50%,
+    var(--color-input-bg) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Subtle hover scale with transition */
+.hover-lift {
+  transition: transform 0.3s ease-out, box-shadow 0.3s ease-out;
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+}
+
+/* Pulse animation for badges */
+@keyframes gentle-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.animate-pulse-gentle {
+  animation: gentle-pulse 2s ease-in-out infinite;
+}
+
+/* Container utility */
+.container {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 1rem;
+  max-width: 1280px;
+}
+
+@media (min-width: 640px)  { .container { padding-inline: 1.5rem; } }
+@media (min-width: 1024px) { .container { padding-inline: 2rem; } }
+
+/* ========================================
+   NEW DESIGN SYSTEM UTILITIES
+   ======================================== */
+
+/* Headings - use font-heading with correct weights */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  color: var(--color-foreground);
+  line-height: 1.2;
+}
+
+h1 { font-size: 2.5rem; font-weight: 700; }
+h2 { font-size: 2rem; font-weight: 700; }
+h3 { font-size: 1.75rem; font-weight: 600; }
+h4 { font-size: 1.5rem; font-weight: 600; }
+
+/* Button styles - using accent color */
+button, .btn {
+  cursor: pointer;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  transition: all 0.2s ease-out;
+}
+
+.btn-primary {
+  background-color: var(--color-accent-600);
+  color: var(--color-foreground);
+  border: 1px solid var(--color-accent-600);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-accent-700);
+  border-color: var(--color-accent-700);
+  box-shadow: var(--shadow-accent);
+}
+
+.btn-secondary {
+  background-color: var(--color-background-elevated);
+  color: var(--color-foreground);
+  border: 1px solid var(--color-border);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-background-muted);
+  border-color: var(--color-border-muted);
+}
+
+/* Link colors - default = secondary, hover = accent */
+a {
+  color: var(--color-accent-400);
+  text-decoration: none;
+  transition: color 0.2s ease-out;
+}
+
+a:hover {
+  color: var(--color-accent-300);
+}
+
+/* Form inputs styling for dark theme */
+input, textarea, select {
+  background-color: var(--color-input-bg);
+  color: var(--color-foreground);
+  border: 1px solid var(--color-input-border);
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  font-family: var(--font-sans);
+  transition: border-color 0.2s ease-out, box-shadow 0.2s ease-out;
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color: var(--color-input-focus-ring);
+  box-shadow: 0 0 0 3px oklch(0.60 0.20 350 / 0.1);
+  outline: none;
+}
+
+input::placeholder, textarea::placeholder {
+  color: var(--color-foreground-subtle);
+}
+
+/* Dark theme form field states */
+input:disabled, textarea:disabled, select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Selection matching brand (accent) */
+::selection {
+  background: var(--color-accent-600);
+  color: var(--color-foreground);
+}
+
+/* Ensure proper contrast on elevated surfaces */
+[data-surface="elevated"] {
+  background-color: var(--color-background-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+}
+
+/* Card components styling */
+.card, [data-card] {
+  background-color: var(--color-background-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  transition: border-color 0.2s ease-out, box-shadow 0.2s ease-out;
+}
+
+.card:hover, [data-card]:hover {
+  border-color: var(--color-border-muted);
+  box-shadow: var(--shadow-soft);
+}
+
+/* Responsive text sizing */
+@media (max-width: 640px) {
+  h1 { font-size: 2rem; }
+  h2 { font-size: 1.75rem; }
+  h3 { font-size: 1.5rem; }
+  h4 { font-size: 1.25rem; }
+}
+
+/* ========================================
+   REDUCED MOTION ACCESSIBILITY
+   ======================================== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
